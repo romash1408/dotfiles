@@ -40,7 +40,8 @@ Host luel
 
 # rm2 — ноутбук, бывает не дома: по LAN, только если мак там реально отвечает (проверяется сам
 # мак, а не «дома ли я», как у hp), иначе — через mesh. Сертификат хоста покрывает оба имени.
-Match originalhost rm2 exec "nc -z {{ if eq .chezmoi.os "darwin" }}-G1 {{ end }}-w1 192.168.86.16 22 >/dev/null 2>&1"
+# Таймаут 3 с: на батарее Wi-Fi мака в энергосбережении, отклик по LAN до ~0.8 с.
+Match originalhost rm2 exec "nc -z {{ if eq .chezmoi.os "darwin" }}-G3 {{ end }}-w3 192.168.86.16 22 >/dev/null 2>&1"
   HostName 192.168.86.16
 
 Host rm2
