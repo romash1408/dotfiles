@@ -173,6 +173,7 @@ source /Users/dubiner/.ya.completion/zsh/ya # YA_COMPLETION NAME='ya'
 {{- end -}}
 
 {{- if eq .chezmoi.os "darwin" -}}
+export PATH="/opt/homebrew/bin:/opt/homebrew/sbin${PATH+:$PATH}"
 # Point python to python3
 export PATH=$(brew --prefix mysql@8.4)/bin:$PATH
 export PATH=$(brew --prefix python)/libexec/bin:$PATH
