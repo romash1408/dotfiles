@@ -89,4 +89,8 @@ Host *
   # Ключ устройства — в Secure Enclave через Secretive (infra/docs/ssh.md): машин без него
   # строка не касается, поэтому решает наличие приложения, а не имя машины.
   IdentityAgent {{ .chezmoi.homeDir }}/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh
+{{- else if and (eq .chezmoi.os "linux") (stat (joinPath .chezmoi.homeDir ".ssh/id_ecdsa.tpm")) }}
+  # Ключ устройства — в TPM через ssh-tpm-agent (infra/docs/ssh.md): решает наличие TPM-ключа.
+  # Агент недоступен — ssh просто идёт дальше по обычным файлам ключей.
+  IdentityAgent ${XDG_RUNTIME_DIR}/ssh-tpm-agent.sock
 {{- end }}
