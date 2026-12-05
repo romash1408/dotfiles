@@ -38,8 +38,18 @@ Host luel
   HostName 192.168.86.195
   User romash1408
 
+# rm2 — ноутбук, бывает не дома: по LAN, только если мак там реально отвечает (проверяется сам
+# мак, а не «дома ли я», как у hp), иначе — через mesh. Сертификат хоста покрывает оба имени.
+Match originalhost rm2 exec "nc -z {{ if eq .chezmoi.os "darwin" }}-G1 {{ end }}-w1 192.168.86.16 22 >/dev/null 2>&1"
+  HostName 192.168.86.16
+
 Host rm2
-  Hostname 192.168.86.16
+  HostName rm2.wg
+  User romash1408
+
+# VM на rm2 (tart): только через mesh
+Host rm2l
+  HostName rm2l.wg
   User romash1408
 
 {{ if and .work (eq .chezmoi.os "darwin") -}}
