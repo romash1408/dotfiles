@@ -81,3 +81,8 @@ Host dev dev-mr prod-mr ppc *.yandex.net
 # known_hosts_infra_ca — CA ключей серверов infra (infra/docs/ssh.md «Ключи серверов»).
 Host *
   UserKnownHostsFile ~/.ssh/known_hosts ~/.ssh/known_hosts_infra_ca
+{{- if and (eq .chezmoi.os "darwin") (stat "/Applications/Secretive.app") }}
+  # Ключ устройства — в Secure Enclave через Secretive (infra/docs/ssh.md): машин без него
+  # строка не касается, поэтому решает наличие приложения, а не имя машины.
+  IdentityAgent {{ .chezmoi.homeDir }}/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh
+{{- end }}
