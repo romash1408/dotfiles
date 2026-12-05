@@ -78,3 +78,8 @@ Host dev dev-mr prod-mr ppc *.yandex.net
   StrictHostKeyChecking no
   UserKnownHostsFile /dev/null
 {{ end }}
+
+# Последним: ssh берёт первое найденное значение, так что блоки выше (work) могут переопределить.
+# known_hosts_infra_ca — CA ключей серверов infra (infra/docs/ssh.md «Ключи серверов»).
+Host *
+  UserKnownHostsFile ~/.ssh/known_hosts ~/.ssh/known_hosts_infra_ca

@@ -1,0 +1,4 @@
+# CA ключей серверов infra (роль ssh-keys, docs/ssh.md «Ключи серверов»): серверы с подписанным
+# ключом проверяются по этой строке — без «yes/no» и без правки после переустановки сервера.
+# Шаблон — имена, по которым к ним ходят; новый способ адресации сервера — дописать сюда.
+@cert-authority *.wg,10.86.0.*,192.168.86.*,hp,kg,luel,backup,ci,cloud01,cloud02,cloud01.dybin.in,cloud02.dybin.in,188.240.213.182,89.126.202.99,89.126.202.100 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFg+HZ/dhDfBOqtQzABmOEM0XjwtwNk/9wtLDTHpH95b infra-host-ca
