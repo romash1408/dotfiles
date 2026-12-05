@@ -8,8 +8,6 @@ Include ~/.orbstack/ssh/config
 {{ end }}
 
 Host *
-  HostkeyAlgorithms +ssh-rsa
-  PubkeyAcceptedAlgorithms +ssh-rsa
   SendEnv LANG TZ LC_*
 
 {{ if not (and .work .offline) }}
