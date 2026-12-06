@@ -103,5 +103,7 @@ Host *
 {{- else if and (eq .chezmoi.os "linux") (stat (joinPath .chezmoi.homeDir ".ssh/id_ecdsa.tpm")) }}
   # Ключ устройства — в TPM через ssh-tpm-agent (infra/docs/ssh.md): решает наличие TPM-ключа.
   # Агент недоступен — ssh просто идёт дальше по обычным файлам ключей.
-  IdentityAgent ${XDG_RUNTIME_DIR}/ssh-tpm-agent.sock
+  # %i — uid, ssh раскрывает сам. ${XDG_RUNTIME_DIR} нельзя: под systemd/cron его нет, и ssh
+  # отвергает весь конфиг (06.12.2026 так падали borg-джобы hp).
+  IdentityAgent /run/user/%i/ssh-tpm-agent.sock
 {{- end }}
