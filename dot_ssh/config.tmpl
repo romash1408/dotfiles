@@ -34,8 +34,13 @@ Host hp
   # ругается Host key verification failed при каждом переходе между сетями.
   HostKeyAlias hp
 
-Host luel
+# lm1 (до 08.12.2026 — luel) — мак жены, тоже ноутбук: как rm2 — LAN, если мак там отвечает, иначе
+# mesh. Старое имя luel оставлено алиасом (скрипты и привычка).
+Match originalhost lm1,luel exec "nc -z {{ if eq .chezmoi.os "darwin" }}-G3 {{ end }}-w3 192.168.86.195 22 >/dev/null 2>&1"
   HostName 192.168.86.195
+
+Host lm1 luel
+  HostName lm1.wg
   User romash1408
 
 # rm2 — ноутбук, бывает не дома: по LAN, только если мак там реально отвечает (проверяется сам
