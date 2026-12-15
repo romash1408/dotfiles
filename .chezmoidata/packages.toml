@@ -8,9 +8,7 @@ brews = [
   "git", "curl", "wget", "vim", "htop", "jq",
   "tree", "ncdu", "ripgrep", "fzf",
   "mc", "kubectl", "helm",
-  # herdr: терминальный мультиплексор для агентов. Клиент нужен всюду,
-  # сервер как systemd-юнит — только при herdrServer (см. .chezmoiignore).
-  "herdr",
+  # herdr ставит и запускает infra (роль herdr) — только там, где он нужен (hp, rm2).
 ]
 
 [packages.darwin]

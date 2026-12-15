@@ -181,17 +181,11 @@ export ANDROID_HOME="/opt/homebrew/share/android-commandlinetools"
 export CHROME_EXECUTABLE="/Applications/Arc.app/Contents/MacOS/Arc"
 {{ end }}
 
-{{ if and .work .herdrServer (ne .chezmoi.os "android") -}}
-# Keep this after nvm/Homebrew PATH setup: client autostart must pass the service's Arc gate.
-export PATH="$HOME/.local/lib/herdr-guard:$PATH"
-{{ end -}}
-
-{{ if and .herdrServer (eq .chezmoi.os "linux") (not .work) (not .offline) -}}
-# Keep the managed Codex wrapper after nvm/Homebrew PATH changes in restored panes.
-if [ "${HERDR_ENV:-}" = 1 ]; then
+# Обёртки herdr-guard (infra, роль herdr): codex в панелях без вопроса об обновлении и т.п.
+# После nvm/Homebrew, чтобы восстановленные панели их не теряли.
+if [ "${HERDR_ENV:-}" = 1 ] && [ -d "$HOME/.local/lib/herdr-guard" ]; then
   export PATH="$HOME/.local/lib/herdr-guard:$PATH"
 fi
-{{ end -}}
 
 # Плашка о состоянии /mnt/e на hp (идёт fsck после жёсткого сброса / диск не смонтирован).
 # Скрипт ставит infra (роль media-mount); на других машинах его нет — молчит.

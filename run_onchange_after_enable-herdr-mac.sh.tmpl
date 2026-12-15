@@ -1,9 +1,0 @@
-{{ if and (eq .chezmoi.os "darwin") (or .herdrServer (get . "herdrWebUI")) -}}
-#!/bin/sh
-set -eu
-# Never bootstrap at apply/login. Keep running processes untouched on migration.
-# herdr: {{ include "dot_config/herdr/launchd/local.herdr.plist.tmpl" | sha256sum }}
-# web: {{ include "dot_config/herdr/launchd/local.herdr-web-ui.plist.tmpl" | sha256sum }}
-mkdir -p "$HOME/Library/Logs"
-echo "Herdr starts on demand: run herdr-service-run after login."
-{{ end -}}
